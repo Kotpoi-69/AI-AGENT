@@ -4,7 +4,7 @@ import json
 import re
 from datetime import datetime, timezone
 
-from groq import Groq
+from google import genai
 
 from knowledge_base import KnowledgeBase
 
@@ -13,8 +13,8 @@ from knowledge_base import KnowledgeBase
 # CONFIGURATION
 # ============================================================
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-MODEL_NAME = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "Gemini 2.5-flash")
 
 
 # ============================================================
@@ -57,11 +57,11 @@ FERTILIZATION_PH_MAX = 6.3
 
 
 # ============================================================
-# GROQ CLIENT
+# GEMINI CLIENT
 # ============================================================
 
-client = Groq(
-    api_key=GROQ_API_KEY,
+client = Gemini(
+    api_key=GEMINI_API_KEY,
 )
 
 kb = KnowledgeBase()
@@ -941,15 +941,15 @@ PENTING:
 
 def generate_response(prompt, temperature=0.1):
     """
-    Mengirim prompt ke Groq dan mencatat penyebab
+    Mengirim prompt ke Gemini dan mencatat penyebab
     kegagalan tanpa menyamarkan error aslinya.
 
     Nama fungsi dan parameter dipertahankan agar fungsi lain
     yang sudah ada tetap kompatibel.
     """
     try:
-        print(f"[GROQ] Model aktif: {MODEL_NAME}")
-        print(f"[GROQ] Panjang prompt: {len(prompt)} karakter")
+        print(f"[GEMINI] Model aktif: {MODEL_NAME}")
+        print(f"[GEMINI] Panjang prompt: {len(prompt)} karakter")
 
         response = client.chat.completions.create(
             model=MODEL_NAME,
@@ -969,20 +969,20 @@ def generate_response(prompt, temperature=0.1):
 
         # Diagnostik jika SDK tidak menyediakan teks.
         if not response_text or not response_text.strip():
-            print("[GROQ] Respons teks kosong.")
-            print("[GROQ] Response object:", repr(response))
+            print("[GEMINI] Respons teks kosong.")
+            print("[GEMINI] Response object:", repr(response))
             return ""
 
         print(
-            f"[GROQ] Respons diterima: "
+            f"[GEMINI] Respons diterima: "
             f"{len(response_text)} karakter"
         )
 
         return response_text.strip()
 
     except Exception as error:
-        print(f"[GROQ] Error type: {type(error).__name__}")
-        print(f"[GROQ] Error detail: {error}")
+        print(f"[GEMINI] Error type: {type(error).__name__}")
+        print(f"[GEMINI] Error detail: {error}")
         return ""
 
 # ============================================================
