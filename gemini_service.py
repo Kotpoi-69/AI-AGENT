@@ -53,7 +53,7 @@ FERTILIZATION_INTERVAL_DAYS = 7
 
 # Technical pH gate untuk aktuasi pupuk.
 FERTILIZATION_PH_MIN = 5.5
-FERTILIZATION_PH_MAX = 6.3
+FERTILIZATION_PH_MAX = 6.8
 
 
 # ============================================================
