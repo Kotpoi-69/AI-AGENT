@@ -46,4 +46,4 @@ LON = float(
 
 # Batas maksimum durasi pompa.
 # Bukan aturan budidaya.
-MAX_PUMP_DURATION = 20
+MAX_PUMP_DURATION = 60
